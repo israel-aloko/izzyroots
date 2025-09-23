@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ASSETS, BACKGROUNDS } from '../assets'
+import { ASSETS, BACKGROUNDS, TESTIMONIALS } from '../assets'
 import { FaRegArrowAltCircleLeft, FaRegArrowAltCircleRight, FaTruck } from 'react-icons/fa';
 import { FaDollarSign } from "react-icons/fa";
 import { FaCreditCard } from "react-icons/fa";
@@ -138,25 +138,25 @@ export default function Homepage({ id, image, name, category, price }) {
         {/* <div className='font-semibold'>We are best known for</div> */}
 
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaTruck />
           </span>
           <p>Fast Delivery</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaDollarSign />
           </span>
           <p>Affordable Prices</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaCreditCard />
           </span>
           <p>Secure Payment</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaRegHeart />
           </span>
           <p>24/7 Support</p>
@@ -171,10 +171,9 @@ export default function Homepage({ id, image, name, category, price }) {
         <div className="flex flex-col-reverse md:flex-row justify-center items-center gap-8 p-2 mt-5">
           <div className="flex flex-col place-items-center space-y-6">
             <h1 className="text-xl font-semibold">INDOOR</h1>
-            <p className="leading-relaxed md:text-lg">Lorem, ipsum dolor sit amet consectetur adipisicing elit. <br />
-              Iusto, numquam quo ipsa commodi omnis perspiciatis ex unde! <br />
-              Tempore, consequatur aliquam sit nobis harum soluta recusandae <br />
-              assumenda perferendis consectetur id in! </p>
+            <p className="leading-relaxed md:text-lg text-center">Explore our curated selection of indoor plants <br />designed to bring fresh air,
+               beauty,<br /> and calm into your living spaces. Perfect for homes, offices, <br /> 
+               and cozy corners. <br />Easy care, timeless style, and natural charm.</p>
             <button className="border p-2 w-fit font-semibold hover:bg-green-950 hover:text-white duration-300 ease-in-out">Discover more →</button>
           </div>
           <div className="flex justify-center">
@@ -185,14 +184,14 @@ export default function Homepage({ id, image, name, category, price }) {
         <div className="flex flex-col-reverse md:flex-row-reverse justify-center items-center gap-8 p-2 mt-3.5">
           <div className="flex flex-col place-items-center space-y-6">
             <h1 className="text-xl font-semibold">OUTDOOR</h1>
-            <p className="leading-relaxed md:text-lg">Lorem, ipsum dolor sit amet consectetur adipisicing elit. <br />
-              Iusto, numquam quo ipsa commodi omnis perspiciatis ex unde! <br />
-              Tempore, consequatur aliquam sit nobis harum soluta recusandae <br />
-              assumenda perferendis consectetur id in! </p>
+            <p className="leading-relaxed md:text-lg text-center">Transform your outdoor spaces with our vibrant selection of plants.
+               <br />From sun-loving flowers to hardy greens, each one adds beauty and life.
+                <br />Perfect for gardens, patios, and balconies. <br />Bring nature's charm
+                 right to your doorstep.</p>
             <button className="border p-2 w-fit font-semibold hover:bg-green-950 hover:text-white duration-300 ease-in-out">Discover more →</button>
           </div>
           <div className="flex justify-center">
-            <img className="w-full max-w-md rounded- lg" src={ASSETS.indoor_category} alt="" />
+            <img className="w-full max-w-md rounded-lg" src={ASSETS.outdoor_category} alt="" />
           </div>
         </div>
 
@@ -275,25 +274,25 @@ export default function Homepage({ id, image, name, category, price }) {
 
           <div className="flex flex-col bg-white md:w-[40vw] m-2 p-5 rounded-2xl">
             <div className="mb-5">
-              <h1 className="text-lg md:text-xl">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br />
-                Earum, doloremque. Hic atque qui iure in quam? Rem <br /> quidem dicta repellat eligendi ipsum perferendis! <br />
-                Officia, quam voluptates odio <br />praesentium expedita quaerat.</h1>
+              <h1 className="text-lg md:text-xl italic"> “Izzy Roots completely transformed my home! 
+                The plants are healthy, affordable, and beautifully packaged. My living room feels alive
+                 and welcoming now — I get compliments every time guests visit.”</h1>
             </div>
             <div className="flex flex-col">
-              <img className="w-[5vw] h-[auto] rounded-full" src={ASSETS.midjourney} alt="" />
-              <h1>Name Surname</h1>
+              <img className="w-[5vw] h-[auto] rounded-full" src={TESTIMONIALS.CalebAdeleke} alt="" />
+              <h1>- Caleb Adeleke, Abuja</h1>
             </div>
           </div>
 
           <div className="flex flex-col bg-white md:w-[40vw] m-2 p-5 rounded-2xl">
             <div className="mb-5">
-              <h1 className="text-lg md:text-xl">Lorem ipsum dolor sit amet consectetur adipisicing elit. <br />
-                Earum, doloremque. Hic atque qui iure in quam? Rem <br /> quidem dicta repellat eligendi ipsum perferendis! <br />
-                Officia, quam voluptates odio <br />praesentium expedita quaerat.</h1>
+              <h1 className="text-lg md:text-xl italic">“I ordered outdoor plants from Izzy Roots for my patio, 
+                and I couldn't be happier! They arrived fresh, well cared for, and have completely 
+                brightened up my space. It feels like a little garden oasis at home.”</h1>
             </div>
             <div className="flex flex-col">
-              <img className="w-[5vw] h-[auto] rounded-full" src={ASSETS.midjourney} alt="" />
-              <h1>Name Surname</h1>
+              <img className="w-[5vw] h-[auto] rounded-full" src={TESTIMONIALS.SharonStone} alt="" />
+              <h1>- Sharon Stone, Lagos</h1>
             </div>
           </div>
 
@@ -303,14 +302,14 @@ export default function Homepage({ id, image, name, category, price }) {
       </div>
 
       {/* className="relative bg-cover bg-center h-screen transition-all duration-700 ease-in-out text-white" style={{ backgroundImage: `url(${sliderSections[currentIndex].image})` }}> */}
-      <div className="relative bg-cover bg-center h-[35vh] md:h-[70vh] text-white" style={{ backgroundImage: `url(${ASSETS.lastpots})` }}>
+      <div className="relative bg-cover bg-center h-[35vh] md:h-[70vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.home_background})` }}>
 
         <div className="absolute inset-0 bg-black/50">
  
           <div className="flex flex-col place-items-center mt-[10%] gap-5">
             <h1 className="font-semibold text-2xl md:text-4xl text-center">Let's find the perfect plant for your perfect space</h1>
             <p className="text-lg md:text-xl text-center">From indoor plants to outdoor plant, we've got the greens to suit your plans</p>
-            <a href="">
+            <a href="./shop">
               <button className="cursor-pointer hover:bg-white hover:text-black duration-300 ease-in-out border rounded-3xl py-2 px-5 text-lg md:text-xl">
                 Shop Now
               </button>

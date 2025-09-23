@@ -15,14 +15,14 @@ export default function About() {
       </div>
 
       <div className="flex flex-col md:flex-row place-items-center justify-between p-8 gap-4">
-        <img className="w-[35vw] h-auto" src={ASSETS.indoor_category} alt="" />
+        <img className="w-[55vw] md:w-[45vw] h-auto" src={BACKGROUNDS.kitchen_background} alt="" />
         <h1 className="text-center text-lg">
           Our story began with a single windowsill garden. <br /> What started as a personal
           love for growing indoor plants soon <br /> grew into something bigger. Friends would visit,
-          admire the <br /> greenery, and ask for plant care tips. That’s when we realized plants bring <br />
+          admire the <br /> greenery, and ask for plant care tips. That's when we realized plants bring <br />
           more than just beauty — they bring calm, fresh air, and a sense of <br /> connection to nature.
           Inspired by this, we created our little plant store, <br /> a place where anyone can find plants
-          that fit their lifestyle, whether they’re new to plant care or seasoned green thumbs.
+          that fit their lifestyle, whether they're new to plant care or seasoned green thumbs.
         </h1>
       </div>
 

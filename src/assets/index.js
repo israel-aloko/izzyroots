@@ -6,11 +6,14 @@ import product_05 from './product_05.jpg'
 import indoor_category from './indoor_category.jpg'
 import lastpots from './lastpots.jpeg'
 
+import outdoor_category from './outdoor_category.jpg'
+
 import contact_background from './contact_background.jpg'
 import kitchen_background from './kitchen_background.jpg'
 import aboutus_background from './aboutus_background.jpg'
 import cart_backgound from './cart_background.jpg'
 import shop_background from './shop_background.jpg'
+import home_background from './home_background.jpg'
 
 import SnakePlant from './IndoorPlants/AirPurifying_Plants/SnakePlant.jpg'
 import SnakePlant_closeup from './IndoorPlants/AirPurifying_Plants/SnakePlant_closeup.jpg'
@@ -23,7 +26,13 @@ import BambooPalm_closeup from './IndoorPlants/AirPurifying_Plants/BambooPalm_cl
 import RubberPlant from './IndoorPlants/AirPurifying_Plants/RubberPlant.jpg'
 import RubberPlant_closeup from './IndoorPlants/AirPurifying_Plants/RubberPlant_closeup.jpg'
 
+import SharonStone from './SharonStone.jpg'
+import CalebAdeleke from './CalebAdeleke.jpg'
 
+export const TESTIMONIALS = {
+    SharonStone,
+    CalebAdeleke,
+};
 export const BACKGROUNDS = {
     cart_backgound,
     background_image,
@@ -32,7 +41,8 @@ export const BACKGROUNDS = {
     kitchen_background,
     aboutus_background,
     shop_background,
-}
+    home_background,
+};
 
 export const ASSETS = {
    
@@ -40,6 +50,7 @@ export const ASSETS = {
     product_04,
     product_05,
     indoor_category,
+    outdoor_category,
     lastpots,
     SnakePlant,
     SnakePlant_closeup,
