@@ -42,19 +42,19 @@ export default function ProductCard({ id, image, name, category, price }) {
                 </div>
             </div>
 
-            <a href="#" className="font-semibold text-sm md:text-lg hover:text-green-700 duration-300 ease-in-out">
+            <a href="#" className="font-semibold text-[18px] md:text-lg hover:text-green-700 duration-300 ease-in-out">
                 {name}
             </a>
             <p className="mt-0 text-gray-600 md:text-[14px]">{category}</p>
             <div className="flex justify-between items-center">
-                <h4>{price}</h4>
+                <h4>₦ {price}</h4>
                 {inCart ? (
                     <button onClick={handleRemoveFromCart}>
-                         <RiDeleteBin5Line className="text-xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                         <RiDeleteBin5Line className="text-3xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
                     </button>
                 ) : (
                     <button onClick={handleAddToCart}>
-                        <PiShoppingCartLight className="text-xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                        <PiShoppingCartLight className="text-3xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
                     </button>
                 )
 

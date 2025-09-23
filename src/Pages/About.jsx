@@ -33,13 +33,13 @@ export default function About() {
           <div className="flex flex-col place-items-center space-y-6">
             <h1 className="text-xl font-semibold text-center">MISSION</h1>
             <p className="leading-relaxed text-lg text-center">With more people spending long hours indoors and leading busy, stressful lives,<br />
-              our mission is to provide affordable, quality plantst that aren;t always easy to find. <br />
+              our mission is to provide affordable, quality plants that aren't always easy to find. <br />
               Plants have been proven to improve mental health, purify the air, and bring a sense of calm. <br />
               Making these benefits accessible to everyone is what keeps us going.
             </p>
           </div>
           <div className="flex justify-center">
-            <img className="w-full max-w-md rounded-lg" src={ASSETS.indoor_category} alt="" />
+            <img className="w-full max-w-md rounded-lg" src={BACKGROUNDS.mission_image} alt="" />
           </div>
         </div>
 
@@ -51,18 +51,18 @@ export default function About() {
             </p>
           </div>
           <div className="flex justify-center">
-            <img className="w-full max-w-md rounded- lg" src={ASSETS.indoor_category} alt="" />
+            <img className="w-full max-w-md rounded-lg" src={BACKGROUNDS.vision_image} alt="" />
           </div>
         </div>
 
-        <div className="relative bg-cover bg-center h-[35vh] md:h-[70vh] text-white" style={{ backgroundImage: `url(${ASSETS.lastpots})` }}>
+        <div className="relative bg-cover bg-center h-[35vh] md:h-[70vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.hangingflower})` }}>
 
           <div className="absolute inset-0 bg-black/50">
 
             <div className="flex flex-col place-items-center mt-[10%] gap-5">
               <h1 className="font-semibold text-2xl md:text-4xl text-center">Let's find the perfect plant for your perfect space</h1>
               <p className="text-lg md:text-xl text-center">From indoor plants to outdoor plant, we've got the greens to suit your plans</p>
-              <a href="">
+              <a href="./shop">
                 <button className="cursor-pointer hover:bg-white hover:text-black duration-300 ease-in-out border rounded-3xl py-2 px-5 text-lg md:text-xl">
                   Shop Now
                 </button>

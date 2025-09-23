@@ -14,6 +14,9 @@ import aboutus_background from './aboutus_background.jpg'
 import cart_backgound from './cart_background.jpg'
 import shop_background from './shop_background.jpg'
 import home_background from './home_background.jpg'
+import hangingflower from './hangingflower.jpg'
+import mission_image from './mission_image.jpg'
+import vision_image from './vision_image.jpg'
 
 import SnakePlant from './IndoorPlants/AirPurifying_Plants/SnakePlant.jpg'
 import SnakePlant_closeup from './IndoorPlants/AirPurifying_Plants/SnakePlant_closeup.jpg'
@@ -29,6 +32,7 @@ import RubberPlant_closeup from './IndoorPlants/AirPurifying_Plants/RubberPlant_
 import SharonStone from './SharonStone.jpg'
 import CalebAdeleke from './CalebAdeleke.jpg'
 
+
 export const TESTIMONIALS = {
     SharonStone,
     CalebAdeleke,
@@ -42,6 +46,9 @@ export const BACKGROUNDS = {
     aboutus_background,
     shop_background,
     home_background,
+    hangingflower,
+    mission_image,
+    vision_image,
 };
 
 export const ASSETS = {
