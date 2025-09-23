@@ -101,7 +101,7 @@ export default function Shop() {
   return (
     <div className="">
 
-      <div className="relative bg-cover bg-center h-[35vh] md:h-[45vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.background_image})` }}>
+      <div className="relative bg-cover bg-center h-[35vh] md:h-[45vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.shop_background})` }}>
         <div className="absolute inset-0 bg-black/40">
           <div className="text-center mt-45 md:mt-35">
             <h1 className="font-semibold text-2xl md:text-3xl">Discover Your Perfect Plant</h1>

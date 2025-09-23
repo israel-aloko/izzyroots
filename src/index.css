@@ -9,4 +9,15 @@
     --complementary-accent: #F4E1C1;
 
 }
+
+/* Fix react-phone-number-input flag size */
+.PhoneInputCountry {
+  font-size: 14px;  /* smaller size for the flag */
+}
+
+.PhoneInputCountryIcon {
+  width: 20px !important;
+  height: 15px !important;
+}
+
  

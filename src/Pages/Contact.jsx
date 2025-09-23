@@ -3,7 +3,7 @@ import { ASSETS, BACKGROUNDS } from '../assets'
 import { Form, Input } from 'antd'
 import PhoneNumberInput from "react-phone-number-input"
 import flags from 'react-phone-number-input/flags';
-import { RegionDropdown } from 'react-country-region-selector';
+import { CountryDropdown, RegionDropdown } from 'react-country-region-selector';
 import TextArea from 'antd/es/input/TextArea';
 import { SlLocationPin } from 'react-icons/sl';
 import { FaPhoneAlt, FaRegClock } from 'react-icons/fa';
@@ -12,6 +12,7 @@ import { MdOutlineMail } from 'react-icons/md';
 export default function Contact() {
   const [contactForm] = Form.useForm();
   const [country, setCountry] = useState('Nigeria')
+  const SITEKEY = import.meta.env.VITE_CAPTCHA_SITE_KEY;
 
 
   const handleSubmit = (values) => {
@@ -46,6 +47,7 @@ export default function Contact() {
             <Form.Item name={"fullname"} label="Full Name" rules={[{ required: true, message: 'Full Name is required' }]}>
               <Input placeholder='Mr. Izzy' />
             </Form.Item>
+            
             <Form.Item name={"email"} label="Email Address" rules={[{ required: true, message: 'Email is required' }, { type: "email", message: "Enter a valid email address" }]}>
               <Input type='email' placeholder='izzy@examplemail.com' />
             </Form.Item>
@@ -58,11 +60,26 @@ export default function Contact() {
                   international
                   countryCallingCodeEditable={false}
                   flags={flags}
-                  className="w-full border border-slate-200 rounded-md [&_.PhoneInputCountryIcon]:w-6 [&_.PhoneInputCountryIcon]:h-4"
+                  className="w-full border border-slate-200 rounded-md"
                 />
               } />
 
 
+
+
+            <Form.Item name={"country"} label={"Country"} rules={[{ required: true, message: "Country is required" }]}
+              children={
+                <CountryDropdown
+                  country={country}
+                  value={country}
+                  onChange={value => {
+                  contactForm.setFieldValue("country", value) 
+                 setCountry(value)
+                }}
+                  className="w-full py-1 px-4 border border-slate-200 rounded-md"
+                />
+              }
+            />
             <Form.Item
               name={"region"} label={"Region/State"} rules={[{ required: true, message: "Region is required" }]}
               children={
@@ -77,6 +94,7 @@ export default function Contact() {
               <TextArea placeholder='Write your message here...' rows={5} />
             </Form.Item>
             <div className=""></div>
+            <div className="g-recaptcha -translate-y-2" data-sitekey={SITEKEY}></div>
             <button className="flex items-center gap-2 cursor-pointer px-6 py-2 rounded-lg bg-green-800 hover:bg-green-700 duration-300 ease-in-out text-white font-bold w-max">Send message</button>
 
           </Form>
@@ -131,7 +149,7 @@ export default function Contact() {
             </figure>
             <div className="flex flex-col">
               <h1 className="font-semibold md:text-[16px]">Email</h1>
-              <p className="font-sans text-[14px] text-gray-700 font-medium">naijabotanist@email.com</p>
+              <p className="font-sans text-[14px] text-gray-700 font-medium">izzyroots@email.com</p>
             </div>
           </div>
           
