@@ -13,16 +13,16 @@ import { RiDeleteBin5Line } from 'react-icons/ri';
 
 export default function Homepage({ id, image, name, category, price }) {
   const cart = useSelector(state => state.cart) 
-  const inCart = cart.find(item => item.id === id)
+  // const inCart = cart.find(item => item.id === id)
   const dispatch = useDispatch()
   
-  const handleAddToCart = () => {
-    const product = { id, image, name, category, price, quantity: 1}
-    dispatch(addToCart(product))
-  }
-  const handleRemoveFromCart = () => {
-    dispatch(removeFromCart({ id }))
-  }
+  // const handleAddToCart = () => {
+  //   const product = { id, image, name, category, price, quantity: 1}
+  //   dispatch(addToCart(product))
+  // }
+  // const handleRemoveFromCart = () => {
+  //   dispatch(removeFromCart({ id }))
+  // }
 
   const sliderSections = [
     {
@@ -201,7 +201,26 @@ export default function Homepage({ id, image, name, category, price }) {
 
         <div className="grid grid-cols-2 md:grid-cols-3 justify-center flex-wrap place-items-center p-3 gap-4">
 
-          {products.map((product, index) => (
+          {products.map((product, index) => {
+            const inCart = cart.find(item => item.id === index)
+            
+            const handleAddToCart = () => {
+              const productData = {
+                id: index, 
+                image: product.image,
+                name: product.name, 
+                category: product.category,
+                price: product.price,
+                quantity: 1
+              }
+              dispatch(addToCart(productData))
+            }
+
+            const handleRemoveFromCart = () => {
+              dispatch(removeFromCart({ id: index }))
+            }
+
+            return(
             <div key={index} className="flex flex-col justify-around hover:shadow-green-800 hover:shadow-sm p-2 rounded-lg hover:scale-[99%] duration-300 ease-in-out">
 
               <div className="relative group">
@@ -232,7 +251,9 @@ export default function Homepage({ id, image, name, category, price }) {
                 <PiShoppingCartLight className="text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
               </div>
             </div>
-          ))}
+
+            )
+          })}
 
         </div>
 
