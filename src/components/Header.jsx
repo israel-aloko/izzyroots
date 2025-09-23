@@ -1,0 +1,69 @@
+import React, { useEffect, useState } from 'react'
+import { RiMenu3Fill } from 'react-icons/ri';
+import { Link, useLocation } from 'react-router-dom'
+import { IoSearch } from "react-icons/io5";
+import Cart from '../Pages/Cart';
+import { useSelector } from 'react-redux';
+
+export default function Header() {
+
+  const location = useLocation();
+
+  const [navOpen, setNavOpen] = useState(false);
+
+  const cart = useSelector((state) => state.cart);
+
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname]);
+
+
+  const navLinks = [
+    { id: "1230", name: 'Home', path: '/' },
+    { id: "1231", name: 'Shop', path: '/shop' },
+    { id: "1232", name: 'About', path: '/about' },
+    { id: "1233", name: 'Contact', path: '/contact' },
+  ]
+
+  return (
+    <header className='bg-white py-1 md:py-0 rounded-full md:rounded-3xl fixed top-0 left-0 md:left-1/2 md:-translate-x-1/2 w-full container z-50 shadow-lg border-2 border-green-800'>
+      <div className="container mx-auto flex flex-row justify-between items-center gap-4 md:gap-8 p-2 box-border">
+
+        <span className='font-bold text-sm md:text-lg mx-auto pl-2 md:pl-2 text-center'>Izzy Roots</span>
+
+        <div className="container flex flex-row justify-between items-center gap-2">
+          <input
+            type="text"
+            placeholder='Search products...'
+            className="w-full px-2 md:px-10 py-2 md:py-2 md:text-lg rounded-full border border-green-800 hover:border-green-800 focus:outline-offset-1 focus:outline-green-700"
+          />
+          <IoSearch className="text-2xl md:text-3xl" />
+        </div>
+
+        <nav className={`flex flex-col md:flex-row justify-between items-center gap-4 md:gap-8 ${navOpen ? "block absolute top-16 left-0 bg-white w-full border-2 border-green-800" : "hidden md:flex"} md:static md:w-auto md:p-0 md:border-0`}>
+          {
+            navLinks.map((link) => (
+              (link.path === "/contact") ?
+                <a className='text-lg font-sm font-semibold hover:text-green-600 duration-300 ease-in-out' key={link.id} href={link.path}>{link.name}</a>
+                :
+                <Link className='text-lg font-sm font-semibold hover:text-green-600' key={link.id} to={link.path}>{link.name}</Link>
+            ))}
+        </nav>
+
+        <div className="flex flex-row justfy-between items-center gap-4 md:gap-8 pr-1.5 text-2xl">
+
+          <Link to="/cart" className="relative">
+            🛒
+            <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 rounded-full">{cart.length ?? 0}</span>
+          </Link>
+          <div onClick={() => setNavOpen(!navOpen)} className="relative md:hidden cursor-pointer hover:text-green-600">
+            <RiMenu3Fill />
+          </div>
+
+        </div>
+      </div>
+
+    </header>
+  )
+}
