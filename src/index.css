@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+@theme {
+    --primary-green: #2C6E49;
+    --secondary-green: #A8E6CF;
+    --accent-green: #7ED957;
+    --neutral-light: #F7F9F4;
+    --neutral-dark: #2E2E2E;
+    --complementary-accent: #F4E1C1;
+
+}
+ 

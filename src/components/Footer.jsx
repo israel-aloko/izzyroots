@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="bg-green-50 relative flex flex-col items-center p-5 md:p-8 gap-3 md:gap-5">
 
       <div className="">
-        <h1 className="font-bold text-lg md:text-xl">BRAND NAME/ LOGO</h1>
+        <h1 className="font-bold text-lg md:text-xl">IZZY ROOTS /LOGO</h1>
       </div>
 
       <nav className="flex gap-5 md:gap-10">
@@ -28,7 +28,7 @@ export default function Footer() {
       </nav>
 
       <div className="flex flex-row justify-between w-full mt-2 border-t pt-4">
-        <div className="text-xs md:text-[18px]"> &copy; {new Date().getFullYear()} BRAND NAME/LOGO. All rights reserved.</div>
+        <div className="text-xs md:text-[18px]"> &copy; {new Date().getFullYear()} IZZY ROOTS/LOGO. All rights reserved.</div>
         <nav className="flex gap-3 md:gap-5 md:text-xl">
           <FaInstagram />
           <FaTiktok />

@@ -1,12 +1,11 @@
 import background_image from './background_image.jpeg'
 import background_image2 from './background_image2.jpeg'
-import pot_animation from './pot_animation.jpeg'
 import product_03 from './product_03.jpg'
 import product_04 from './product_04.jpg'
 import product_05 from './product_05.jpg'
 import indoor_category from './indoor_category.jpg'
-import outdoor_category from './outdoor_category.jpg'
-import midjourney from './midjourney.jpg'
+
+
 import lastpots from './lastpots.jpeg'
 import contact_background from './contact_background.jpg'
 import kitchen_background from './kitchen_background.jpg'
@@ -24,16 +23,23 @@ import BambooPalm_closeup from './IndoorPlants/AirPurifying_Plants/BambooPalm_cl
 import RubberPlant from './IndoorPlants/AirPurifying_Plants/RubberPlant.jpg'
 import RubberPlant_closeup from './IndoorPlants/AirPurifying_Plants/RubberPlant_closeup.jpg'
 
-export const ASSETS = {
+
+export const BACKGROUNDS = {
+    cart_backgound,
     background_image,
     background_image2,
-    pot_animation,
+    contact_background,
+    kitchen_background,
+    aboutus_background,
+
+}
+
+export const ASSETS = {
+   
     product_03,
     product_04,
     product_05,
     indoor_category,
-    outdoor_category,
-    midjourney,
     lastpots,
     SnakePlant,
     SnakePlant_closeup,
@@ -45,11 +51,4 @@ export const ASSETS = {
     BambooPalm_closeup,
     RubberPlant,
     RubberPlant_closeup,
-    contact_background,
-    kitchen_background,
-    aboutus_background,
-}
-
-export const BACKGROUNDS = {
-    cart_backgound,
 }

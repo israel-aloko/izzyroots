@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ASSETS } from '../assets'
+import { ASSETS, BACKGROUNDS } from '../assets'
 import { FaRegArrowAltCircleLeft, FaRegArrowAltCircleRight, FaTruck } from 'react-icons/fa';
 import { FaDollarSign } from "react-icons/fa";
 import { FaCreditCard } from "react-icons/fa";
@@ -26,28 +26,31 @@ export default function Homepage({ id, image, name, category, price }) {
 
   const sliderSections = [
     {
-      image: ASSETS.background_image,
+      image: BACKGROUNDS.background_image,
       content: (
         <>
-          <p className='text-lg md:text-xl font-normal'>WELCOME TO *BRAND NAME* CO.</p>
-          <h1 className='text-5xl md:text-[60px]'>Discover the beauty <br /> of nature at your fingertips</h1>
+          <p className="text-lg md:text-xl font-bold">WELCOME TO IZZY ROOTS</p>
+          <h1 className="text-5xl md:text-[60px]">Helping you discover and shop <br />beautiful pants with ease</h1>
         </>
       ),
     },
     {
-      image: ASSETS.background_image2,
+      image: BACKGROUNDS.background_image2,
       content: (
         <>
-          <h1 className='md:text-[30px] font-semibold'>Your premier destination for all green</h1>
-          <p className='text-2xl md:text-[25px] font-normal'>At Urban Jungle Co., we believe in the transformative power of plants.
-            Whether you're a seasoned gardener or just starting your green journey,
-            our curated selection of plants will inspire and enrich your living space</p>
+          <h1 className='text-lg md:text-2xl font-bold'>The Go-To Place for All Things Natural</h1>
+          <p className='text-2xl md:text-[35px] font-normal'>At Izzy Roots, we make finding and owning the perfect plants effortless,<br /> connecting you with nature's beauty <br />while transforming your spaces into something beautiful.</p>
         </>
       ),
     },
     {
-      image: ASSETS.kitchen_background,
-      content: null,
+      image: BACKGROUNDS.kitchen_background,
+      content: (
+        <>
+        <h1 className='text-lg md:text-2xl font-bold'>Bring Life To Every Corner</h1>
+        <p className='text-2xl md:text-[35px] font-normal'>From quiet corners to open spaces, our curated plants are perfect <br />for brightening up your home. One green touch at a time</p>
+        </>
+      ),
     },
   ];
 
@@ -135,25 +138,25 @@ export default function Homepage({ id, image, name, category, price }) {
         {/* <div className='font-semibold'>We are best known for</div> */}
 
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-lime-200 p-2 md:p-3 rounded-full text-3xl'>
+          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaTruck />
           </span>
           <p>Fast Delivery</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-lime-200 p-2 md:p-3 rounded-full text-3xl'>
+          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaDollarSign />
           </span>
           <p>Affordable Prices</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-lime-200 p-2 md:p-3 rounded-full text-3xl'>
+          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaCreditCard />
           </span>
           <p>Secure Payment</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-lime-200 p-2 md:p-3 rounded-full text-3xl'>
+          <span className='bg-green-800 p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaRegHeart />
           </span>
           <p>24/7 Support</p>

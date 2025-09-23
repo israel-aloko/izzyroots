@@ -1,7 +1,7 @@
 //MY ORIGINAL SHOP JSX PAGE 
 
 import React, { useEffect, useState } from 'react'
-import { ASSETS } from '../assets'
+import { ASSETS, BACKGROUNDS } from '../assets'
 import { PiShoppingCartLight } from 'react-icons/pi'
 import toast from 'react-hot-toast'
 import ProductCard from '../components/ProductCard'
@@ -15,7 +15,7 @@ export default function Shop() {
 
   const fetchPlants = async () => {
     setLoading(true)
-    toast.loading("Fetching plants, please wait...", {id: "123"})
+  toast.loading("Loading plants, please wait...", {id: "123"})
     try {
       const res = await fetch(BASE_URL)
       const data = await res.json()
@@ -101,7 +101,7 @@ export default function Shop() {
   return (
     <div className="">
 
-      <div className="relative bg-cover bg-center h-[35vh] md:h-[45vh] text-white" style={{ backgroundImage: `url(${ASSETS.background_image})` }}>
+      <div className="relative bg-cover bg-center h-[35vh] md:h-[45vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.background_image})` }}>
         <div className="absolute inset-0 bg-black/40">
           <div className="text-center mt-45 md:mt-35">
             <h1 className="font-semibold text-2xl md:text-3xl">Discover Your Perfect Plant</h1>

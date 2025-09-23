@@ -1,15 +1,15 @@
 import React from 'react'
-import { ASSETS } from '../assets'
+import { ASSETS, BACKGROUNDS } from '../assets'
 
 export default function About() {
   return (
     <div className=''>
 
-      <div className="relative bg-cover bg-center h-[40vh] md:h-[60vh] text-white" style={{ backgroundImage: `url(${ASSETS.aboutus_background})` }}>
+      <div className="relative bg-cover bg-center h-[40vh] md:h-[60vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.aboutus_background})` }}>
         <div className="absolute inset-0 bg-black/40">
           <div className="text-center mt-40 md:mt-30">
             <h1 className="font-mono text-lg md:text-5xl">ABOUT US</h1>
-            <p className="font-mono text-lg md:text-[28px]">Welcome!<br /> At <strong>*BRAND NAME*</strong>, we are passionate about helping you bring <br />a little more life and color in your everyday life. </p>
+            <p className="font-mono text-lg md:text-[28px]">Welcome!<br /> At <strong>IZZY ROOTS</strong>, we are passionate about helping you bring <br />a little more life and color in your everyday life. </p>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ASSETS } from '../assets'
+import { ASSETS, BACKGROUNDS } from '../assets'
 import { Form, Input } from 'antd'
 import PhoneNumberInput from "react-phone-number-input"
 import flags from 'react-phone-number-input/flags';
@@ -21,7 +21,7 @@ export default function Contact() {
   return (
     <div className="grid grid-cols-1 gap-8 mb-5">
 
-      <div className="relative bg-cover bg-center h-[40vh] md:h-[55vh] text-white" style={{ backgroundImage: `url(${ASSETS.contact_background})` }}>
+      <div className="relative bg-cover bg-center h-[40vh] md:h-[55vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.contact_background})` }}>
         <div className="absolute inset-0 bg-black/40">
           <div className="text-center mt-40 md:mt-30">
             <h1 className="font-mono text-lg md:text-5xl">Let's Grow Together</h1>
