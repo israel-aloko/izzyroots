@@ -31,6 +31,13 @@ import RubberPlant_closeup from './IndoorPlants/AirPurifying_Plants/RubberPlant_
 
 import SharonStone from './SharonStone.jpg'
 import CalebAdeleke from './CalebAdeleke.jpg'
+import izzyroots_logo from './izzyroots_logo.png'
+import greenlogo from './greenlogo.png'
+
+export const LOGOS = {
+    izzyroots_logo,
+    greenlogo,
+};
 
 
 export const TESTIMONIALS = {
