@@ -28,7 +28,7 @@ export default function Footer() {
         }
       </nav>
 
-      <div className="flex flex-row justify-between w-full mt-2 border-t pt-4">
+      <div className="flex flex-row justify-between w-full mt-2 border-t border-white pt-4">
         <div className="text-xs md:text-[18px] text-white"> &copy; {new Date().getFullYear()} IZZY ROOTS. All rights reserved.</div>
         <nav className="flex gap-3 md:gap-5 md:text-xl text-white">
           <FaInstagram />

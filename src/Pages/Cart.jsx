@@ -70,7 +70,7 @@ export default function Cart() {
                   <RiHeart2Line/> Save for later
                 </p>
               </div>
-              <p className="text-black/80 text-sm font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+              <p className="text-black/80 text-sm font-semibold">₦{(item.price * item.quantity).toFixed(2)}</p>
             </figure>
           ))
         )}

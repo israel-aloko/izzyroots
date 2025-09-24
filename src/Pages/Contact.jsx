@@ -136,7 +136,9 @@ export default function Contact() {
           </div>
           <div className="flex flex-row place-items-center gap-5">
             <figure className="bg-green-800 rounded-full p-2 text-white">
+             <a href="tel:+2349012558841">
               <FaPhoneAlt className="text-[17px]" />
+            </a> 
             </figure>
             <div className="flex flex-col">
               <h1 className="font-semibold md:text-[16px]">Call Us</h1>
@@ -144,9 +146,10 @@ export default function Contact() {
             </div>
           </div>
           <div className="flex flex-row place-items-center gap-5">
-            <figure className="bg-green-800 rounded-full p-2 text-white">
+            
+            <a className="bg-green-800 rounded-full p-2 text-white" href="mailto:alokoisraelnda@gmail.com">
               <MdOutlineMail className="text-[17px]" />
-            </figure>
+            </a>
             <div className="flex flex-col">
               <h1 className="font-semibold md:text-[16px]">Email</h1>
               <p className="font-sans text-[14px] text-gray-700 font-medium">izzyroots@email.com</p>

@@ -80,19 +80,19 @@ export default function Homepage({ id, image, name, category, price }) {
       image: ASSETS.product_03,
       name: "Product 03",
       category: "Indoor Plants",
-      price: "95.00"
+      price: "12000"
     },
     {
       image: ASSETS.product_04,
       name: "Product 04",
       category: "Indoor Plants",
-      price: "92.00"
+      price: "15000"
     },
     {
       image: ASSETS.product_05,
       name: "Product 05",
       category: "Indoor Plants",
-      price: "93.00"
+      price: "14500"
     }
   ];
 
@@ -236,11 +236,11 @@ export default function Homepage({ id, image, name, category, price }) {
 
                   {inCart ? (
                     <button onClick={handleRemoveFromCart}>
-                      <RiDeleteBin5Line className="text-4xl cursor-pointer bg-green-500 text-white rounded-full p-1"/>
+                      <RiDeleteBin5Line className="text-4xl cursor-pointer bg-green-900 text-white rounded-full p-1"/>
                     </button>
                   ) : (
                     <button onClick={handleAddToCart}>
-                      <PiShoppingCartLight className="text-4xl cursor-pointer bg-green-500 text-white rounded-full p-1"/>
+                      <PiShoppingCartLight className="text-4xl cursor-pointer bg-green-900 text-white rounded-full p-1"/>
                     </button>
                   )}
                 </div>
@@ -249,8 +249,18 @@ export default function Homepage({ id, image, name, category, price }) {
               <a className="font-semibold text-sm md:text-lg hover:text-green-700 duration-300 ease-in-out" href="">{product.name}</a>
               <p className="mt-0 text-gray-600 text-[14px]">{product.category}</p>
               <div className="flex justify-between items-center">
-                <h4 className="">{product.price}</h4>
-                <PiShoppingCartLight className="text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                <h4 className="">₦ {product.price}</h4>
+                {inCart ? (
+                                    <button onClick={handleRemoveFromCart}>
+                                         <RiDeleteBin5Line className="text-3xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                                    </button>
+                                ) : (
+                                    <button onClick={handleAddToCart}>
+                                        <PiShoppingCartLight className="text-3xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                                    </button>
+                                )
+                
+                                }
               </div>
             </div>
 

@@ -77,3 +77,5 @@ export const ASSETS = {
     RubberPlant,
     RubberPlant_closeup,
 }
+
+

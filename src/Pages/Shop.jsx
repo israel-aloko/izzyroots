@@ -5,13 +5,16 @@ import { ASSETS, BACKGROUNDS } from '../assets'
 import { PiShoppingCartLight } from 'react-icons/pi'
 import toast from 'react-hot-toast'
 import ProductCard from '../components/ProductCard'
+import { data } from 'react-router-dom'
 
 export default function Shop() {
   const [allPlants, setAllPlants] = useState([])
   const [loading, setLoading] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState("Indoor");
+
   const BASE_URL = "https://68d1c368e6c0cbeb39a5c080.mockapi.io/plant"
 
-  const images = Object.values(ASSETS);
+  // const images = Object.values(ASSETS);
 
   const fetchPlants = async () => {
     setLoading(true)
@@ -23,7 +26,7 @@ export default function Shop() {
       toast.dismiss("123")
       console.log({ data })
     } catch (error) {
-      console.log('error', error)
+      console.log('Error fetching plants', error)
       toast.error("An error occured while getting the plants. Please try again later.")
     }
     finally{
@@ -37,62 +40,14 @@ export default function Shop() {
       setLoading(false)
     }
   }, [])
+  
+const filteredPlants = allPlants.filter(
+  (plant) => plant.category === selectedCategory
+);
 
 
-  // const products = [
-  //   {
-  //     id: "1",
-  //     image: ASSETS.SnakePlant,
-  //     name: "Snake Plant",
-  //     category: "Indoor Plants",
-  //     price: "#8000"
-  //   },
-  //   {
-  //     id: "2",
-  //     image: ASSETS.PeaceLily,
-  //     name: "Peace Lily",
-  //     category: "Indoor Plants",
-  //     price: "#9000"
-  //   },
-  //   {
-  //     id: "3",
-  //     image: ASSETS.SpiderPlant,
-  //     name: "Spider Plant",
-  //     category: "Indoor Plants",
-  //     price: "#10,000"
-  //   },
-  //   {
-  //     id: "4",
-  //     image: ASSETS.BambooPalm,
-  //     name: "Bamboo Palm",
-  //     category: "Indoor Plants",
-  //     price: "7500"
-  //   },
-  //   {
-  //     id: "5",
-  //     image: ASSETS.RubberPlant,
-  //     name: "Rubber Plant",
-  //     category: "Indoor Plants",
-  //     price: "#8500"
-  //   },
-  // ]
 
-  // const [loading, setLoading] = useState(false)
-  // const [allPlants, setAllPlants] = useState([])
-
-  // const fetchPlants = async () => {
-  //   setLoading(true)
-  //   toast.loading("Loading plants...", {id: "123"})
-  //   try {
-  //     const res = await fetch(products)
-  //     const data = await res.json()
-  //     setAllPlants(data)
-  //     toast.dismiss("123")
-  //     console.log({ data })
-  //   } catch (error) {
-  //     console.log('error', error)
-  //     toast.error("An error occured while loading the plants. Please try again later")
-  //   }
+ 
   //   finally{
   //     setLoading(false)
   //   }
@@ -110,15 +65,38 @@ export default function Shop() {
         </div>
       </div>
 
+      <div className="flex justify-center gap-4 mb-6 mt-10">
+        <button
+          onClick={() => setSelectedCategory("Indoor")}
+          className={`px-6 py-2 rounded-lg font-semibold ${
+            selectedCategory === "Indoor"
+              ? "bg-green-700 text-white"
+              : "bg-gray-200 text-gray-700"
+          }`}
+        >
+          Indoor Plants
+        </button>
+        <button
+          onClick={() => setSelectedCategory("Outdoor")}
+          className={`px-6 py-2 rounded-lg font-semibold ${
+            selectedCategory === "Outdoor"
+              ? "bg-green-700 text-white"
+              : "bg-gray-200 text-gray-700"
+          }`}
+        >
+          Outdoor Plants
+        </button>
+      </div>
+
       <div className="grid grid-cols-2 md:grid-cols-3 justify-center flex-wrap place-items-center p-3 gap-4">
         {
           loading ? (
             <div className="col-span-full text-center">Loading...</div>
-          ) : allPlants.length > 0 ? (
-            allPlants?.map((plant, i) => {
-              const imageIndex = i % images.length
-              const updatedPlants = {...plant, image: images[imageIndex]}
-              return <ProductCard key={plant.id || i} {...updatedPlants} />
+          ) : filteredPlants.length > 0 ? (
+            filteredPlants?.map((plant, i) => {
+              // const imageIndex = i % images.length
+              // const updatedPlants = {...plant, image: images[imageIndex]}
+              return <ProductCard key={plant.id || i} {...plant} />
             }
           )
           ) : (
