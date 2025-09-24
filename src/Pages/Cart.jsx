@@ -66,9 +66,6 @@ export default function Cart() {
                 >
                   <RiDeleteBin5Line /> Remove
                 </p>
-                <p className="">
-                  <RiHeart2Line/> Save for later
-                </p>
               </div>
               <p className="text-black/80 text-sm font-semibold">₦{(item.price * item.quantity).toFixed(2)}</p>
             </figure>

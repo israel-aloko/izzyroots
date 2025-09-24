@@ -26,7 +26,7 @@ export default function Homepage({ id, image, name, category, price }) {
 
   const sliderSections = [
     {
-      image: BACKGROUNDS.background_image,
+      image: BACKGROUNDS.testing,
       content: (
         <>
           <p className="text-lg md:text-xl font-bold">WELCOME TO IZZY ROOTS</p>
@@ -138,25 +138,25 @@ export default function Homepage({ id, image, name, category, price }) {
         {/* <div className='font-semibold'>We are best known for</div> */}
 
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#002b15d0] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaTruck />
           </span>
           <p>Fast Delivery</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#002b15d0] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaDollarSign />
           </span>
           <p>Affordable Prices</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#002b15d0] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaCreditCard />
           </span>
           <p>Secure Payment</p>
         </div>
         <div className="flex flex-col items-center gap-2 font-medium text-[20px] md:text-[20px]">
-          <span className='bg-[#2b3c24] p-2 md:p-3 rounded-full text-3xl text-white'>
+          <span className='bg-[#002b15d0] p-2 md:p-3 rounded-full text-3xl text-white'>
             <FaRegHeart />
           </span>
           <p>24/7 Support</p>
@@ -174,7 +174,7 @@ export default function Homepage({ id, image, name, category, price }) {
             <p className="leading-relaxed md:text-lg text-center">Explore our curated selection of indoor plants <br />designed to bring fresh air,
                beauty,<br /> and calm into your living spaces. Perfect for homes, offices, <br /> 
                and cozy corners. <br />Easy care, timeless style, and natural charm.</p>
-            <button className="border p-2 w-fit font-semibold hover:bg-green-950 hover:text-white duration-300 ease-in-out">Discover more →</button>
+               <a href="./shop"><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a>
           </div>
           <div className="flex justify-center">
             <img className="w-full max-w-md rounded-lg" src={ASSETS.indoor_category} alt="" />
@@ -188,7 +188,7 @@ export default function Homepage({ id, image, name, category, price }) {
                <br />From sun-loving flowers to hardy greens, each one adds beauty and life.
                 <br />Perfect for gardens, patios, and balconies. <br />Bring nature's charm
                  right to your doorstep.</p>
-            <button className="border p-2 w-fit font-semibold hover:bg-green-950 hover:text-white duration-300 ease-in-out">Discover more →</button>
+                 <a href="./shop"><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a>
           </div>
           <div className="flex justify-center">
             <img className="w-full max-w-md rounded-lg" src={ASSETS.outdoor_category} alt="" />
@@ -228,7 +228,7 @@ export default function Homepage({ id, image, name, category, price }) {
               <div className="relative group">
                 <img src={product.image} alt="" className="w-full h-auto rounded-lg" />
                 
-                <div className="group/icon gap-2 flex flex-row absolute top-5 right-5 justify-center opacity-0 group-hover:opacity-100 duration-300 ease-in-out">
+                <div className="group/icon gap-2 flex flex-row absolute bottom-5 right-5 justify-center opacity-0 group-hover:opacity-100 duration-300 ease-in-out">
 
                   <span className='p-2 text-xs bg-gray-800 text-white rounded-md opacity-0 group-hover/icon:opacity-100 duration-300'>
                   {inCart ? "Remove" : "Add To Cart"}

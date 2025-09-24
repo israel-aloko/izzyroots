@@ -8,6 +8,7 @@ import TextArea from 'antd/es/input/TextArea';
 import { SlLocationPin } from 'react-icons/sl';
 import { FaPhoneAlt, FaRegClock } from 'react-icons/fa';
 import { MdOutlineMail } from 'react-icons/md';
+import toast from 'react-hot-toast';
 
 export default function Contact() {
   const [contactForm] = Form.useForm();
@@ -17,7 +18,9 @@ export default function Contact() {
 
   const handleSubmit = (values) => {
     console.log('Form values:', values)
+    toast.success("Message sent successfully!")
   }
+
 
   return (
     <div className="grid grid-cols-1 gap-8 mb-5">
@@ -95,7 +98,9 @@ export default function Contact() {
             </Form.Item>
             <div className=""></div>
             <div className="g-recaptcha -translate-y-2" data-sitekey={SITEKEY}></div>
-            <button className="flex items-center gap-2 cursor-pointer px-6 py-2 rounded-lg bg-green-800 hover:bg-green-700 duration-300 ease-in-out text-white font-bold w-max">Send message</button>
+            
+            <button type= "submit" className="flex items-center gap-2 cursor-pointer px-6 py-2 rounded-lg bg-green-800 hover:bg-green-700 duration-300 ease-in-out text-white font-bold w-max">Send message</button>
+            
 
           </Form>
         </aside>
@@ -142,7 +147,7 @@ export default function Contact() {
             </figure>
             <div className="flex flex-col">
               <h1 className="font-semibold md:text-[16px]">Call Us</h1>
-              <p className="font-sans text-[14px] text-gray-700 font-medium">123-4560-789</p>
+              <p className="font-sans text-[14px] text-gray-700 font-medium">090 1255 8841</p>
             </div>
           </div>
           <div className="flex flex-row place-items-center gap-5">
@@ -152,7 +157,7 @@ export default function Contact() {
             </a>
             <div className="flex flex-col">
               <h1 className="font-semibold md:text-[16px]">Email</h1>
-              <p className="font-sans text-[14px] text-gray-700 font-medium">izzyroots@email.com</p>
+              <p className="font-sans text-[14px] text-gray-700 font-medium">alokoisraelnda@gmail.com</p>
             </div>
           </div>
           

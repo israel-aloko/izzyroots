@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="bg-[#00242b] relative flex flex-col items-center p-5 md:p-8 gap-3 md:gap-5">
 
       <div className="">
-        <a href="/"><img className="w-[35vw] md:w-[15vw]" src={LOGOS.greenlogo} alt="" /></a>
+        <a href="/"><img className="w-[35vw] md:w-[13vw]" src={LOGOS.greenlogo} alt="" /></a>
       </div>
 
       <nav className="flex gap-5 md:gap-10">
@@ -28,13 +28,15 @@ export default function Footer() {
         }
       </nav>
 
-      <div className="flex flex-row justify-between w-full mt-2 border-t border-white pt-4">
-        <div className="text-xs md:text-[18px] text-white"> &copy; {new Date().getFullYear()} IZZY ROOTS. All rights reserved.</div>
+      <div className="flex flex-row justify-between w-full mt-2 border-t border-white pt-4 items-center">
+        <div className="text-xs md:text-[15px] text-white"> &copy; {new Date().getFullYear()} IZZY ROOTS. All rights reserved.</div>
+        <nav className=""><p className="text-white text-center px-4 md:px-10 lg:px-20 max-w-[90%] mx-auto md:mr-[20%] text-sm md:text-lg">8, Sirakoro Str., Off Blantyre Crescent, Wuse 2, FCT-Abuja, Nigeria.</p>
+      </nav>
         <nav className="flex gap-3 md:gap-5 md:text-xl text-white">
-          <FaInstagram />
-          <FaTiktok />
-          <FaYoutube />
-          <FaTwitter />
+          <a href=""><FaInstagram /></a>
+          <a href=""><FaTiktok /></a>
+          <a href=""><FaYoutube /></a>
+          <a href=""><FaTwitter /></a>
         </nav>
       </div>
 

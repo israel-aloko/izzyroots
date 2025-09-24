@@ -17,6 +17,7 @@ import home_background from './home_background.jpg'
 import hangingflower from './hangingflower.jpg'
 import mission_image from './mission_image.jpg'
 import vision_image from './vision_image.jpg'
+import testing from './testing.jpg'
 
 import SnakePlant from './IndoorPlants/AirPurifying_Plants/SnakePlant.jpg'
 import SnakePlant_closeup from './IndoorPlants/AirPurifying_Plants/SnakePlant_closeup.jpg'
@@ -56,6 +57,7 @@ export const BACKGROUNDS = {
     hangingflower,
     mission_image,
     vision_image,
+    testing,
 };
 
 export const ASSETS = {
