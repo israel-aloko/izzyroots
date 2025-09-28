@@ -25,8 +25,8 @@ export default function ProductCard({ id, image, name, category, price }) {
             <div className="relative group">
                 <img src={image} alt={name} className="w-80 h-64 object-cover rounded-lg" />
 
-                <div className="group/icon gap-2 flex flex-row absolute top-5 right-5 justify-center items-center opacity-0 group-hover:opacity-100 duration-300 ease-in-out">
-                    <span className="p-2 text-xs bg-gray-800 text-white rounded-md opacity-0 group-hover/icon:opacity-100 duration-500 ease-in-out">
+                <div className="gap-2 flex flex-row absolute top-5 right-5 justify-center items-center opacity-0 group-hover:opacity-100 duration-300 ease-in-out">
+                    <span className="p-2 text-xs bg-gray-800 text-white rounded-md duration-500 ease-in-out">
                         {inCart ? "Remove" : "Add To Cart"}
                     </span>
 

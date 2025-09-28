@@ -77,22 +77,22 @@ export default function Homepage({ id, image, name, category, price }) {
 
   const products = [
     {
-      image: ASSETS.product_03,
-      name: "Product 03",
+      image: ASSETS.RubberPlant,
+      name: "Rubber Plant",
+      category: "Indoor Plants",
+      price: "14000"
+    },
+    {
+      image: ASSETS.SpiderPlant,
+      name: "Spider Plant",
       category: "Indoor Plants",
       price: "12000"
     },
     {
-      image: ASSETS.product_04,
-      name: "Product 04",
+      image: ASSETS.BambooPalm,
+      name: "Bamboo Palm",
       category: "Indoor Plants",
-      price: "15000"
-    },
-    {
-      image: ASSETS.product_05,
-      name: "Product 05",
-      category: "Indoor Plants",
-      price: "14500"
+      price: "13500"
     }
   ];
 
@@ -226,11 +226,11 @@ export default function Homepage({ id, image, name, category, price }) {
             <div key={index} className="flex flex-col justify-around hover:shadow-green-800 hover:shadow-sm p-2 rounded-lg hover:scale-[99%] duration-300 ease-in-out">
 
               <div className="relative group">
-                <img src={product.image} alt="" className="w-full h-auto rounded-lg" />
+                <img src={product.image} alt="" className="w-80 h-80 object-cover rounded-lg" />
                 
-                <div className="group/icon gap-2 flex flex-row absolute bottom-5 right-5 justify-center opacity-0 group-hover:opacity-100 duration-300 ease-in-out">
+                <div className="gap-2 flex flex-row absolute top-5 right-5 justify-center opacity-0 group-hover:opacity-100 duration-300 ease-in-out">
 
-                  <span className='p-2 text-xs bg-gray-800 text-white rounded-md opacity-0 group-hover/icon:opacity-100 duration-300'>
+                  <span className='p-2 text-xs bg-gray-800 text-white rounded-md duration-500 ease-in-out'>
                   {inCart ? "Remove" : "Add To Cart"}
                   </span>
 

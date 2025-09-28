@@ -25,7 +25,7 @@ export default function Contact() {
   return (
     <div className="grid grid-cols-1 gap-8 mb-5">
 
-      <div className="relative bg-cover bg-center h-[40vh] md:h-[55vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.contact_background})` }}>
+      <div className="relative bg-cover bg-center h-[45vh] md:h-[55vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.contact_background})` }}>
         <div className="absolute inset-0 bg-black/40">
           <div className="text-center mt-40 md:mt-30">
             <h1 className="font-mono text-lg md:text-5xl">Let's Grow Together</h1>
@@ -50,7 +50,7 @@ export default function Contact() {
             <Form.Item name={"fullname"} label="Full Name" rules={[{ required: true, message: 'Full Name is required' }]}>
               <Input placeholder='Mr. Izzy' />
             </Form.Item>
-            
+
             <Form.Item name={"email"} label="Email Address" rules={[{ required: true, message: 'Email is required' }, { type: "email", message: "Enter a valid email address" }]}>
               <Input type='email' placeholder='izzy@examplemail.com' />
             </Form.Item>
@@ -76,9 +76,9 @@ export default function Contact() {
                   country={country}
                   value={country}
                   onChange={value => {
-                  contactForm.setFieldValue("country", value) 
-                 setCountry(value)
-                }}
+                    contactForm.setFieldValue("country", value)
+                    setCountry(value)
+                  }}
                   className="w-full py-1 px-4 border border-slate-200 rounded-md"
                 />
               }
@@ -98,9 +98,9 @@ export default function Contact() {
             </Form.Item>
             <div className=""></div>
             <div className="g-recaptcha -translate-y-2" data-sitekey={SITEKEY}></div>
-            
-            <button type= "submit" className="flex items-center gap-2 cursor-pointer px-6 py-2 rounded-lg bg-green-800 hover:bg-green-700 duration-300 ease-in-out text-white font-bold w-max">Send message</button>
-            
+
+            <button type="submit" className="flex items-center gap-2 cursor-pointer px-6 py-2 rounded-lg bg-green-800 hover:bg-green-700 duration-300 ease-in-out text-white font-bold w-max">Send message</button>
+
 
           </Form>
         </aside>
@@ -119,48 +119,67 @@ export default function Contact() {
               referrerPolicy='no-referrer-when-downgrade'
             />
           </div>
+
+
           <div className="flex flex-row place-items-center gap-5">
-            <figure className="bg-green-800 rounded-full p-2 text-white">
-              <SlLocationPin className="text-[17px]" />
+            <figure className="bg-green-800 rounded-full p-2 text-white hover:bg-green-600 duration-300 ease-in-out">
+              <a href="https://maps.app.goo.gl/Sm3eiXXxB44GTfHS7" target='_blank' rel='noreferrer'>
+                <SlLocationPin className="text-[17px]" />
+              </a>
             </figure>
-            <div className="flex flex-col">
-              <h1 className="font-semibold md:text-[16px]">Address</h1>
-              <p className="font-sans text-[13px] text-gray-700 font-medium">8, Sirakoro Str., Off Blantyre Crescent, <br /> Wuse 2, FCT-Abuja, Nigeria.</p>
-            </div>
+            <a href="https://maps.app.goo.gl/Sm3eiXXxB44GTfHS7" target='_blank' rel='noreferrer'>
+              <div className="flex flex-col">
+                <h1 className="font-semibold md:text-[16px] hover:text-green-800">Address</h1>
+                <p className="font-sans text-[13px] text-gray-700 font-medium">8, Sirakoro Str., Off Blantyre Crescent, <br /> Wuse 2, FCT-Abuja, Nigeria.</p>
+              </div>
+            </a>
+
           </div>
+
+
+
           <div className="flex flex-row place-items-center gap-5">
-            <figure className="bg-green-800 rounded-full p-2 text-white">
+            <figure className="bg-green-800 rounded-full p-2 text-white hover:bg-green-600 duration-300 ease-in-out">
               <FaRegClock className="text-[17px]" />
             </figure>
             <div className="flex flex-col">
-              <h1 className="font-semibold md:text-[16px]">Shop Hours</h1>
+              <h1 className="font-semibold md:text-[16px] hover:text-green-800">Shop Hours</h1>
               <p className="text-[13px] text-gray-700 font-medium">Monday - Friday: 8:30AM - 4:00PM</p>
-                  <p className="text-[13px] text-gray-700 font-medium">Saturday: 10:00AM - 2:00PM</p>
-                  <p className="text-[13px] text-gray-700 font-medium">Sunday: CLOSED</p>
+              <p className="text-[13px] text-gray-700 font-medium">Saturday: 10:00AM - 2:00PM</p>
+              <p className="text-[13px] text-gray-700 font-medium">Sunday: CLOSED</p>
             </div>
           </div>
+
           <div className="flex flex-row place-items-center gap-5">
-            <figure className="bg-green-800 rounded-full p-2 text-white">
-             <a href="tel:+2349012558841">
-              <FaPhoneAlt className="text-[17px]" />
-            </a> 
+            <figure className="bg-green-800 rounded-full p-2 text-white hover:bg-green-600 duration-300 ease-in-out">
+              <a href="tel:+2349012558841">
+                <FaPhoneAlt className="text-[17px]" />
+              </a>
             </figure>
-            <div className="flex flex-col">
-              <h1 className="font-semibold md:text-[16px]">Call Us</h1>
-              <p className="font-sans text-[14px] text-gray-700 font-medium">090 1255 8841</p>
-            </div>
+            <a href="tel:+2349012558841">
+              <div className="flex flex-col">
+                <h1 className="font-semibold md:text-[16px] hover:text-green-800">Call Us</h1>
+                <p className="font-sans text-[14px] text-gray-700 font-medium">090 1255 8841</p>
+              </div>
+            </a>
+
           </div>
+
+
+
           <div className="flex flex-row place-items-center gap-5">
-            
-            <a className="bg-green-800 rounded-full p-2 text-white" href="mailto:alokoisraelnda@gmail.com">
+            <a className="bg-green-800 rounded-full p-2 text-white hover:bg-green-600 duration-300 ease-in-out" href='mailto:alokoisraelnda@gmail.com'>
               <MdOutlineMail className="text-[17px]" />
             </a>
             <div className="flex flex-col">
-              <h1 className="font-semibold md:text-[16px]">Email</h1>
-              <p className="font-sans text-[14px] text-gray-700 font-medium">alokoisraelnda@gmail.com</p>
+              <a href="mailto:alokoisraelnda@gmail.com">
+                <h1 className="font-semibold md:text-[16px] hover:text-green-800">Email</h1>
+                <p className="font-sans text-[14px] text-gray-700 font-medium">alokoisraelnda@gmail.com</p>
+              </a>
             </div>
           </div>
-          
+
+
 
 
         </aside>
@@ -168,7 +187,7 @@ export default function Contact() {
 
       </div>
 
-      
+
 
 
 

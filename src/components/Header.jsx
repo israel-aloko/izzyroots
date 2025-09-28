@@ -17,6 +17,9 @@ export default function Header() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
+     return () => {
+            setNavOpen(false)
+        }
   }, [location.pathname]);
 
 
@@ -28,7 +31,7 @@ export default function Header() {
   ]
 
   return (
-    <header className='bg-white py-1 md:py-0 rounded-full md:rounded-3xl fixed top-0 left-0 md:left-1/2 md:-translate-x-1/2 w-full container z-50 shadow-lg border-2 border-green-800'>
+    <header className='bg-white py-1 md:py-0 md:rounded-3xl fixed top-0 left-0 md:left-1/2 md:-translate-x-1/2 w-full container z-50 shadow-lg md:border-2 md:border-green-800'>
       <div className="container mx-auto flex flex-row justify-between items-center gap-4 md:gap-8 p-2 box-border">
 
         <a href="./"><img className="w-[45vw] md:w-[25vw]" src={LOGOS.izzyroots_logo} alt="" /></a>

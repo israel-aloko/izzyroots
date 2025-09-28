@@ -5,9 +5,9 @@ export default function About() {
   return (
     <div className=''>
 
-      <div className="relative bg-cover bg-center h-[40vh] md:h-[60vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.aboutus_background})` }}>
+      <div className="relative bg-cover bg-center h-[50vh] md:h-[60vh] text-white" style={{ backgroundImage: `url(${BACKGROUNDS.aboutus_background})` }}>
         <div className="absolute inset-0 bg-black/40">
-          <div className="text-center mt-40 md:mt-30">
+          <div className="text-center mt-35 md:mt-30">
             <h1 className="font-mono text-lg md:text-5xl">ABOUT US</h1>
             <p className="font-mono text-lg md:text-[28px]">Welcome!<br /> At <strong>IZZY ROOTS</strong>, we are passionate about helping you bring <br />a little more life and color in your everyday life. </p>
           </div>
@@ -15,7 +15,7 @@ export default function About() {
       </div>
 
       <div className="flex flex-col md:flex-row place-items-center justify-between p-8 gap-4">
-        <img className="w-[55vw] md:w-[45vw] h-auto" src={BACKGROUNDS.kitchen_background} alt="" />
+        <img className="w-[80vw] md:w-[45vw] h-auto" src={BACKGROUNDS.kitchen_background} alt="" />
         <h1 className="text-center text-lg">
           Our story began with a single windowsill garden. <br /> What started as a personal
           love for growing indoor plants soon <br /> grew into something bigger. Friends would visit,

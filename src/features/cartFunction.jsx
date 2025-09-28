@@ -32,9 +32,14 @@ const cartFunction = createSlice({
             })
             localStorage.setItem("plants_cart", JSON.stringify(state))
             toast.success('Plant removed from cart.', {id: '123'})
+        },
+        clearCart: (state) => {
+            state.length = 0;
+            localStorage.setItem("plants_cart", JSON.stringify(state));
+
         }
     }
 })
 
-export const { addToCart, changeCartQuantity, removeFromCart } = cartFunction.actions
+export const { addToCart, changeCartQuantity, removeFromCart, clearCart } = cartFunction.actions
 export default cartFunction.reducer
