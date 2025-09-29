@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 import { LOGOS } from '../assets';
 import SearchBar from './SearchBar';
 import SearchResultsList from './SearchResultsList';
+import { FaUser } from 'react-icons/fa';
 
 export default function Header() {
 
@@ -38,7 +39,7 @@ export default function Header() {
     <header className='bg-white py-1 md:py-0 md:rounded-3xl fixed top-0 left-0 md:left-1/2 md:-translate-x-1/2 w-full container z-50 shadow-lg md:border-2 md:border-green-800'>
       <div className="container mx-auto flex flex-row justify-between items-center gap-4 md:gap-8 p-2 box-border">
 
-        <a href="./"><img className="w-[45vw] md:w-[25vw]" src={LOGOS.izzyroots_logo} alt="" /></a>
+      <a href="/"><img className="w-[45vw] md:w-[25vw]" src={LOGOS.izzyroots_logo} alt="" /></a>
 
         <SearchBar setResults={setResults}/>
         <SearchResultsList results={results}/>
@@ -54,6 +55,11 @@ export default function Header() {
         </nav>
 
         <div className="flex flex-row justfy-between items-center gap-4 md:gap-8 pr-1.5 text-2xl">
+
+          <a href="/signup">
+            <FaUser className="text-green-900 hover:text-green-600 duration-300 ease-in-out cursor-pointer"/>
+          </a>
+          
 
           <Link to="/cart" className="relative">
             🛒

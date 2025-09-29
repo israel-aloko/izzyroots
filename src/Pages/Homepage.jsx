@@ -10,11 +10,33 @@ import { SlArrowRight } from "react-icons/sl";
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart, removeFromCart } from '../features/cartFunction';
 import { RiDeleteBin5Line } from 'react-icons/ri';
+import { Link } from 'react-router-dom';
 
 export default function Homepage({ id, image, name, category, price }) {
   const cart = useSelector(state => state.cart) 
   // const inCart = cart.find(item => item.id === id)
 const dispatch = useDispatch()
+const [plants, setPlants] = useState([]);
+const [selectedCategory, setSelectedCategory] = useState("Indoor");
+  const [allPlants, setAllPlants] = useState([])
+const BASE_URL = import.meta.env.VITE_PRODUCTS_API
+
+useEffect(() => {
+  fetch(BASE_URL)
+  .then((res) => res.json())
+  .then((data) => {
+    const featured = data.filter(
+      (item) => item.homepage === true || item.homepage === "true"
+    );
+    setPlants(featured.slice(0, 3));
+  })
+  .catch((err) => console.error(err));
+}, []);
+
+const filteredPlants = allPlants.filter(
+  (plant) => plant.category === selectedCategory
+);
+
   
   // const handleAddToCart = () => {
   //   const product = { id, image, name, category, price, quantity: 1}
@@ -96,6 +118,8 @@ const dispatch = useDispatch()
     }
   ];
 
+
+
   return (
     <main className="relative w-full overflow-x-hidden">
 
@@ -174,7 +198,10 @@ const dispatch = useDispatch()
             <p className="leading-relaxed md:text-lg text-center">Explore our curated selection of indoor plants <br />designed to bring fresh air,
                beauty,<br /> and calm into your living spaces. Perfect for homes, offices, <br /> 
                and cozy corners. <br />Easy care, timeless style, and natural charm.</p>
-               <a href="./shop"><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a>
+               {/* <a href={`./shop`} onClick={() => setSelectedCategory("Outdoor")} ><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a> */}
+<Link to="./shop" onClick={() => localStorage.setItem('selectedCategory', 'Indoor')}>
+  <button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button>
+</Link>
           </div>
           <div className="flex justify-center">
             <img className="w-full max-w-md rounded-lg" src={ASSETS.indoor_category} alt="" />
@@ -188,7 +215,11 @@ const dispatch = useDispatch()
                <br />From sun-loving flowers to hardy greens, each one adds beauty and life.
                 <br />Perfect for gardens, patios, and balconies. <br />Bring nature's charm
                  right to your doorstep.</p>
-                 <a href="./shop"><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a>
+                 {/* <a href="./shop"><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a> */}
+                 <Link to="./shop" onClick={() => localStorage.setItem('selectedCategory', 'Outdoor')}>
+  <button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button>
+</Link>
+
           </div>
           <div className="flex justify-center">
             <img className="w-full max-w-md rounded-lg" src={ASSETS.outdoor_category} alt="" />
@@ -203,12 +234,12 @@ const dispatch = useDispatch()
 
         <div className="grid grid-cols-2 md:grid-cols-3 justify-center flex-wrap place-items-center p-3 gap-4">
 
-          {products.map((product, index) => {
-            const inCart = cart.find(item => item.id === index)
+          {plants.map((product) => {
+            const inCart = cart.find(item => item.id === product.id);
             
             const handleAddToCart = () => {
               const productData = {
-                id: index, 
+                id: product.id, 
                 image: product.image,
                 name: product.name, 
                 category: product.category,
@@ -219,11 +250,11 @@ const dispatch = useDispatch()
             }
 
             const handleRemoveFromCart = () => {
-              dispatch(removeFromCart({ id: index }))
+              dispatch(removeFromCart({ id: product.id }))
             }
 
             return(
-            <div key={index} className="flex flex-col justify-around hover:shadow-green-800 hover:shadow-sm p-2 rounded-lg hover:scale-[99%] duration-300 ease-in-out">
+            <div key={product.id} className="flex flex-col justify-around hover:shadow-green-800 hover:shadow-sm p-2 rounded-lg hover:scale-[99%] duration-300 ease-in-out">
 
               <div className="relative group">
                 <img src={product.image} alt="" className="w-80 h-80 object-cover rounded-lg" />
@@ -246,7 +277,7 @@ const dispatch = useDispatch()
                 </div>
               </div>
 
-              <a className="font-semibold text-sm md:text-lg hover:text-green-700 duration-300 ease-in-out" href="/shop/:id">{product.name}</a>
+              <a className="font-semibold text-sm md:text-lg hover:text-green-700 duration-300 ease-in-out" href={`shop/${product.id}`}>{product.name}</a>
               <p className="mt-0 text-gray-600 text-[14px]">{product.category}</p>
               <div className="flex justify-between items-center">
                 <h4 className="">₦ {product.price}</h4>

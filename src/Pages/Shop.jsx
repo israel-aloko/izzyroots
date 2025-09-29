@@ -10,7 +10,8 @@ import { data } from 'react-router-dom'
 export default function Shop() {
   const [allPlants, setAllPlants] = useState([])
   const [loading, setLoading] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState("Indoor");
+  const [selectedCategory, setSelectedCategory] = useState(localStorage.getItem('selectedCategory') || "Indoor");
+
 
   const BASE_URL = import.meta.env.VITE_PRODUCTS_API
 
