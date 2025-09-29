@@ -9,6 +9,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Error from './Pages/Error'
 import { Toaster } from 'react-hot-toast'
+import ProductDetail from './Pages/ProductDetail'
 
 
 export default function App() {
@@ -47,6 +48,10 @@ export default function App() {
         {
           path: "/cart",
           element: <Cart />
+        },
+        {
+          path: "/shop/:id",
+          element: <ProductDetail/>
         }
       ],
       errorElement: <Error /> 

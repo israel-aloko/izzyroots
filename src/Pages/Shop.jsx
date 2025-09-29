@@ -12,7 +12,7 @@ export default function Shop() {
   const [loading, setLoading] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState("Indoor");
 
-  const BASE_URL = "https://68d1c368e6c0cbeb39a5c080.mockapi.io/plant"
+  const BASE_URL = import.meta.env.VITE_PRODUCTS_API
 
   // const images = Object.values(ASSETS);
 

@@ -14,7 +14,7 @@ import { RiDeleteBin5Line } from 'react-icons/ri';
 export default function Homepage({ id, image, name, category, price }) {
   const cart = useSelector(state => state.cart) 
   // const inCart = cart.find(item => item.id === id)
-  const dispatch = useDispatch()
+const dispatch = useDispatch()
   
   // const handleAddToCart = () => {
   //   const product = { id, image, name, category, price, quantity: 1}
@@ -246,7 +246,7 @@ export default function Homepage({ id, image, name, category, price }) {
                 </div>
               </div>
 
-              <a className="font-semibold text-sm md:text-lg hover:text-green-700 duration-300 ease-in-out" href="">{product.name}</a>
+              <a className="font-semibold text-sm md:text-lg hover:text-green-700 duration-300 ease-in-out" href="/shop/:id">{product.name}</a>
               <p className="mt-0 text-gray-600 text-[14px]">{product.category}</p>
               <div className="flex justify-between items-center">
                 <h4 className="">₦ {product.price}</h4>

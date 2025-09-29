@@ -4,6 +4,7 @@ import { addToCart, removeFromCart } from '../features/cartFunction'
 import { RiDeleteBin5Line } from 'react-icons/ri'
 import { PiShoppingCartLight } from 'react-icons/pi'
 import { button } from 'framer-motion/client'
+import { Link } from 'react-router-dom'
 
 export default function ProductCard({ id, image, name, category, price }) {
     const cart = useSelector(state => state.cart)
@@ -42,9 +43,9 @@ export default function ProductCard({ id, image, name, category, price }) {
                 </div>
             </div>
 
-            <a href="#" className="font-semibold text-[18px] md:text-lg hover:text-green-700 duration-300 ease-in-out">
+            <Link to={`/shop/${id}`} className="font-semibold text-[18px] md:text-lg hover:text-green-700 duration-300 ease-in-out">
                 {name}
-            </a>
+            </Link>
             <p className="mt-0 text-gray-600 md:text-[14px]">{category}</p>
             <div className="flex justify-between items-center">
                 <h4>₦ {price}</h4>
