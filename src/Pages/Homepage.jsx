@@ -229,8 +229,8 @@ const filteredPlants = allPlants.filter(
 
       </div>
 
-      <div className="flex flex-col gap-4 md:gap-7 mt-[10%]">
-        <h1 className="text-center font-semibold text-[28px] md:text-4xl">New Arrivals</h1>
+      <div className="flex flex-col md:gap-5 mt-10">
+        <h1 className="text-center font-semibold text-[28px] md:text-4xl">Some plants you might love</h1>
 
         <div className="grid grid-cols-2 md:grid-cols-3 justify-center flex-wrap place-items-center p-3 gap-4">
 
@@ -267,7 +267,7 @@ const filteredPlants = allPlants.filter(
 
                   {inCart ? (
                     <button onClick={handleRemoveFromCart}>
-                      <RiDeleteBin5Line className="text-4xl cursor-pointer bg-green-900 text-white rounded-full p-1"/>
+                      <RiDeleteBin5Line className="text-4xl cursor-pointer bg-red-600 text-white rounded-full p-1"/>
                     </button>
                   ) : (
                     <button onClick={handleAddToCart}>
@@ -283,7 +283,7 @@ const filteredPlants = allPlants.filter(
                 <h4 className="">₦ {product.price}</h4>
                 {inCart ? (
                                     <button onClick={handleRemoveFromCart}>
-                                         <RiDeleteBin5Line className="text-3xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                                         <RiDeleteBin5Line className="text-3xl md:text-3xl p-1 lg:hidden bg-red-600 text-white rounded-lg" />
                                     </button>
                                 ) : (
                                     <button onClick={handleAddToCart}>
@@ -297,9 +297,11 @@ const filteredPlants = allPlants.filter(
 
             )
           })}
-
+          
         </div>
-
+        <a href="/shop">
+        <button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out md:ml-[80%]">View more →</button>
+        </a>
       </div>
 
 

@@ -3,13 +3,26 @@ import { RiMenu3Fill } from 'react-icons/ri';
 import { Link, useLocation } from 'react-router-dom'
 import { IoSearch } from "react-icons/io5";
 import Cart from '../Pages/Cart';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { LOGOS } from '../assets';
 import SearchBar from './SearchBar';
 import SearchResultsList from './SearchResultsList';
 import { FaUser } from 'react-icons/fa';
+import { FiLogOut } from 'react-icons/fi';
+import { logout } from '../features/reducers/userSlice';
 
 export default function Header() {
+  const dispatch = useDispatch();
+
+  const user = useSelector((state) => state.user);
+const loggedIn = !!user;
+
+
+  const handleLogout = () => {
+    localStorage.removeItem("loggedInUser");
+    dispatch(logout());
+    window.location.href = "/login";
+  };
 
   const location = useLocation();
 
@@ -56,9 +69,20 @@ export default function Header() {
 
         <div className="flex flex-row justfy-between items-center gap-4 md:gap-8 pr-1.5 text-2xl">
 
-          <a href="/signup">
+          {!loggedIn ? (
+            
+          <a href="/login">
             <FaUser className="text-green-900 hover:text-green-600 duration-300 ease-in-out cursor-pointer"/>
           </a>
+          ) : (
+            <button
+            onClick={handleLogout}
+            className="flex items-center gap-1 text-green-900 hover:text-red-600 duration-300 ease-in-out"
+            >
+              <FiLogOut />
+              <span className="hidden md:inline text-sm">Logout</span>
+            </button>
+          )}
           
 
           <Link to="/cart" className="relative">

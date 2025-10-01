@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaInstagram, FaTiktok, FaYoutube, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { FaInstagram, FaTiktok, FaYoutube, FaTwitter} from "react-icons/fa";
 import { LOGOS } from '../assets';
 
 export default function Footer() {
@@ -34,7 +34,7 @@ export default function Footer() {
       </nav>
         <nav className="flex gap-3 md:gap-5 md:text-xl text-white">
           <a href="https://www.instagram.com/niitabuja?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target='_blank' rel='noreferrer' className="hover:text-[#7de38d]"><FaInstagram /></a>
-          <a href=""><FaLinkedin /></a>
+          <a href="https://www.tiktok.com/@mystic.js?is_from_webapp=1&sender_device=pc" target='_blank' rel='noreferrer'><FaTiktok /></a>
           <a href="https://youtube.com/@code_complete?si=z_H_-bHizk9ktFyZ" target='_blank' rel='noreferrer' className="hover:text-[#7de38d]"><FaYoutube /></a>
           <a href="https://x.com/NIITLtd" target='_blank' rel='noreferrer' className="hover:text-[#7de38d]"><FaTwitter /></a>
         </nav>

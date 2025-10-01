@@ -9,16 +9,27 @@ import { SlLocationPin } from 'react-icons/sl';
 import { FaPhoneAlt, FaRegClock } from 'react-icons/fa';
 import { MdOutlineMail } from 'react-icons/md';
 import toast from 'react-hot-toast';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 export default function Contact() {
   const [contactForm] = Form.useForm();
   const [country, setCountry] = useState('Nigeria')
   const SITEKEY = import.meta.env.VITE_CAPTCHA_SITE_KEY;
+  const user = useSelector((state) => state.user);
+  const navigate = useNavigate();
+  
 
 
   const handleSubmit = (values) => {
-    console.log('Form values:', values)
-    toast.success("Message sent successfully!")
+    if(!user) {
+      toast.error("You need an account to be able to send a message")
+      navigate("/login")
+    }else {
+      console.log('Form values:', values)
+      toast.success("Message sent successfully!")
+
+    }
   }
 
 

@@ -46,20 +46,20 @@ export default function ProductDetail() {
         }
     return (
 
-        <div className="border-2 border-red-800 mt-20">
+        <div className="max-w-6xl mx-auto mt-20 p-6">
 
-            <div className="flex flex-row justify-around gap-20 m-5 border-2 border-blue-700">
+            <div className="flex flex-col md:flex-row gap-10 m-5 bg-white rounded-2xl shadow-lg p-6">
 
-                <div className="border-2 border-red-500">
+                <div className="flex flex-col items-center">
                     {selectedImage && (
                         <img
                             src={selectedImage}
                             alt={product.name}
-                            className="w-[70vw] h-[75vh] object-cover rounded-lg mbf-4"
+                            className="md:w-[80vw] h-[40vh] md:h-[65vh] object-cover rounded-xl mb-4 shadow-md"
                         />
                     )}
 
-                    <div className="flex gap-2 overflow-x-auto">
+                    <div className="flex gap-3 overflow-x-auto">
                         {product.images &&
                             product.images.map((img, index) => (
                                 <img
@@ -67,7 +67,7 @@ export default function ProductDetail() {
                                     src={img}
                                     alt={`${product.name} ${index + 1}`}
                                     onClick={() => setSelectedImage(img)}
-                                    className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2
+                                    className={`w-20 h-20 object-cover rounded-lg cursor-pointer border-2 transition
                             ${selectedImage === img
                                             ? "border-green-500"
                                             : "border-transparent"
@@ -77,24 +77,24 @@ export default function ProductDetail() {
                     </div>
                 </div>
 
-                <div className="border-2 border-red-700 flex flex-col space-y-3">
-                    <h1 className="text-3xl font-semibold">{product.name}</h1>
+                <div className="flex flex-col justify-center space-y-4 max-w-lg">
+                    <h1 className="text-3xl font-bold text-gray-800">{product.name}</h1>
                     <h3 className="text-[18px]">{product.description}</h3>
-                    <p className="mt-0 text-gray-600 md:text-[16px]">{product.category} Plant</p>
-                    <p className="text-2xl font-semibold">₦ {product.price}</p>
+                    <p className="text-gray-600 md:text-[16px] font-medium">{product.category} Plant</p>
+                    <p className="text-2xl font-semibold text-green-900">₦ {product.price}</p>
 
                     {inCart ? (
                         <button onClick={handleRemoveFromCart}
-                        className="flex items-center gap-2 bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700 transition">
+                        className="flex items-center justify-center gap-2 bg-red-600 text-white px-6 py-3 rounded-xl hover:bg-red-700 transition">
                             <RiDeleteBin5Line className="text-xl"/>
                             Remove from cart 
                         </button>
                     ) : (
                         <button onClick={handleAddToCart}
-                        className="flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">
+                        className="flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-3 rounded-xl hover:bg-green-700 transition shadow-md">
                             <PiShoppingCartLight className="text-xl"/>
                             Add to cart 
-                            </button>
+                        </button>
                     )}
                 </div>
 

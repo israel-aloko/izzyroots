@@ -11,6 +11,7 @@ import Error from './Pages/Error'
 import { Toaster } from 'react-hot-toast'
 import ProductDetail from './Pages/ProductDetail'
 import SignUp from './Pages/SignUp'
+import Login from './Pages/Login'
 
 
 export default function App() {
@@ -57,6 +58,10 @@ export default function App() {
         {
           path: "/signup",
           element: <SignUp />
+        },
+        {
+          path: "/login",
+          element: <Login  />
         }
       ],
       errorElement: <Error /> 

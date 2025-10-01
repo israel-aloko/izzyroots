@@ -33,7 +33,7 @@ export default function ProductCard({ id, image, name, category, price }) {
 
                     {inCart ? (
                         <button onClick={handleRemoveFromCart}>
-                            <RiDeleteBin5Line className="text-4xl cursor-pointer bg-green-600 text-white rounded-full p-1" />
+                            <RiDeleteBin5Line className="text-4xl cursor-pointer bg-red-600 text-white rounded-full p-1" />
                         </button>
                     ) : (
                         <button onClick={handleAddToCart}>
@@ -51,7 +51,7 @@ export default function ProductCard({ id, image, name, category, price }) {
                 <h4>₦ {price}</h4>
                 {inCart ? (
                     <button onClick={handleRemoveFromCart}>
-                         <RiDeleteBin5Line className="text-3xl md:text-3xl p-1 lg:hidden bg-green-900 text-white rounded-lg" />
+                         <RiDeleteBin5Line className="text-3xl md:text-3xl p-1 lg:hidden bg-red-600 text-white rounded-lg" />
                     </button>
                 ) : (
                     <button onClick={handleAddToCart}>

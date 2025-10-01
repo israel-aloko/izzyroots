@@ -6,10 +6,13 @@ import { InputNumber } from 'antd';
 import { changeCartQuantity, clearCart, removeFromCart } from '../features/cartFunction';
 import { RiDeleteBin5Line, RiHeart2Line } from 'react-icons/ri';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
 export default function Cart() {
+  const user = useSelector((state) => state.user);
   const cart = useSelector((state) => state.cart);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleQuantityChange = (id, value) => {
     dispatch(changeCartQuantity({ id, quantity: value }));
@@ -28,10 +31,15 @@ export default function Cart() {
       toast.error("Looks like your cart is empty. Please, add some plants to checkout! ");
       return;
     } else{
-      toast.success("Checkout successful! Thank you for your purchase.", {
-        duration: 5000,
-      });
-      dispatch(clearCart());
+      if (!user) {
+        toast.error("Sorry, you need an account to be able to check out")
+        navigate("/login")
+      }else{
+        toast.success("Checkout successful! Thank you for your purchase.", {
+          duration: 5000,
+        });
+        dispatch(clearCart());
+      }
     }
   }
   
