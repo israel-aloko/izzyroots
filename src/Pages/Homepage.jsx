@@ -216,9 +216,9 @@ const filteredPlants = allPlants.filter(
                 <br />Perfect for gardens, patios, and balconies. <br />Bring nature's charm
                  right to your doorstep.</p>
                  {/* <a href="./shop"><button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button></a> */}
-                 <Link to="./shop" onClick={() => localStorage.setItem('selectedCategory', 'Outdoor')}>
-  <button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button>
-</Link>
+                <Link to="./shop" onClick={() => localStorage.setItem('selectedCategory', 'Outdoor')}>
+                <button className="border p-2 w-fit font-semibold hover:bg-[#032d10de] hover:text-white duration-300 ease-in-out">Discover more →</button>
+                </Link>
 
           </div>
           <div className="flex justify-center">
